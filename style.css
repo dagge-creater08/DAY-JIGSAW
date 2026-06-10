@@ -1,0 +1,458 @@
+/* 全体 */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:
+  "Segoe UI",
+  sans-serif;
+
+  background:
+  linear-gradient(
+    135deg,
+    #0f172a,
+    #111827,
+    #020617
+  );
+
+  color:white;
+  min-height:100vh;
+  padding:24px;
+}
+
+
+/* アプリ全体 */
+.app{
+  max-width:700px;
+  margin:auto;
+}
+
+
+/* タイトル */
+h1{
+  text-align:center;
+  margin-bottom:25px;
+
+  font-size:2.3rem;
+  letter-spacing:2px;
+
+  color:#60a5fa;
+
+  text-shadow:
+  0 0 10px
+  rgba(96,165,250,.5);
+}
+
+
+/* カード */
+.card{
+  background:
+  rgba(255,255,255,.05);
+
+  border:
+  1px solid
+  rgba(255,255,255,.1);
+
+  backdrop-filter:
+  blur(14px);
+
+  border-radius:24px;
+
+  padding:20px;
+  margin-bottom:20px;
+
+  box-shadow:
+  0 10px 30px
+  rgba(0,0,0,.3);
+}
+
+
+/* カード見出し */
+.card h2{
+  margin-bottom:15px;
+
+  color:#93c5fd;
+
+  font-size:1.2rem;
+
+  letter-spacing:1px;
+}
+
+
+/* 入力エリア */
+.task-input{
+  display:flex;
+  gap:10px;
+}
+
+
+/* テキスト入力 */
+input[type="text"]{
+  flex:1;
+
+  border:none;
+  outline:none;
+
+  border-radius:14px;
+  padding:14px;
+
+  background:
+  rgba(255,255,255,.08);
+
+  color:white;
+
+  font-size:1rem;
+}
+
+input[type="text"]::placeholder{
+  color:#94a3b8;
+}
+
+
+/* ファイルアップ */
+input[type="file"]{
+  width:100%;
+
+  background:
+  rgba(255,255,255,.06);
+
+  border-radius:14px;
+
+  padding:12px;
+  color:#cbd5e1;
+}
+
+
+/* ボタン */
+button{
+  border:none;
+  cursor:pointer;
+
+  border-radius:14px;
+
+  padding:
+  14px 24px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+
+  color:white;
+  font-size:1rem;
+  font-weight:bold;
+
+  transition:.25s;
+}
+
+button:hover{
+  transform:
+  translateY(-2px);
+
+  box-shadow:
+  0 8px 18px
+  rgba(59,130,246,.35);
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+
+/* パズル盤面 */
+#puzzleBoard{
+  width:100%;
+
+  min-height:300px;
+
+  border-radius:20px;
+  overflow:hidden;
+
+  position:relative;
+
+  background-color:#0f172a;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  transition:.3s;
+}
+
+/* パズルピース */
+.piece{
+  border:
+  1px solid
+  rgba(255,255,255,.15);
+
+  background-repeat:
+  no-repeat;
+
+  transition:
+  .5s ease;
+
+  animation:
+  reveal .4s ease;
+}
+
+
+/* 未完成ピース */
+.missing{
+  position:absolute;
+
+  background:
+  rgba(15,23,42,.88);
+
+  backdrop-filter:
+  blur(6px);
+
+  border:
+  1px solid
+  rgba(255,255,255,.08);
+
+  transition:.35s;
+   z-index:2;
+}
+.missing::after{
+  content:"🔒";
+
+  position:absolute;
+  top:50%;
+  left:50%;
+
+  transform:
+  translate(
+    -50%,
+    -50%
+  );
+
+  font-size:1.5rem;
+
+  opacity:.8;
+}
+ 
+
+
+/* 空表示 */
+.empty{
+  width:100%;
+  height:100%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+  color:#94a3b8;
+
+  font-size:1rem;
+  line-height:1.8;
+  padding:20px;
+}
+
+
+/* タスクリスト */
+#taskList{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+
+/* タスクアイテム */
+.task-item{
+  background:
+  rgba(255,255,255,.05);
+
+  border:
+  1px solid
+  rgba(255,255,255,.08);
+
+  border-radius:16px;
+
+  padding:14px;
+
+  transition:.25s;
+}
+
+.task-item:hover{
+  background:
+  rgba(255,255,255,.08);
+}
+
+
+/* ラベル */
+.task-item label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  cursor:pointer;
+}
+
+
+/* チェックボックス */
+.task-item input{
+  width:20px;
+  height:20px;
+
+  accent-color:#3b82f6;
+}
+
+
+/* 完了タスク */
+.task-item:has(input:checked){
+  opacity:.65;
+
+  border-color:
+  rgba(34,197,94,.5);
+
+  background:
+  rgba(34,197,94,.08);
+}
+
+
+/* 出現アニメ */
+@keyframes reveal{
+
+  from{
+    transform:scale(.7);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+
+/* スマホ対応 */
+@media(max-width:600px){
+
+  body{
+    padding:16px;
+  }
+
+  h1{
+    font-size:1.8rem;
+  }
+
+  .task-input{
+    flex-direction:column;
+  }
+
+  button{
+    width:100%;
+  }
+}
+.blur-layer{
+  position:absolute;
+  inset:0;
+
+  backdrop-filter:
+  blur(18px);
+
+  background:
+  rgba(255,255,255,.04);
+
+  transition:
+  .5s ease;
+
+  pointer-events:none;
+
+  z-index:1;
+}
+.task-row{
+  display:flex;
+  justify-content:
+  space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.delete-btn{
+  background:
+  rgba(255,255,255,.08);
+
+  border:none;
+
+  border-radius:12px;
+
+  min-width:48px;
+  min-height:48px;
+
+  width:48px;
+  height:48px;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:0;
+
+  line-height:1;
+
+  flex-shrink:0;
+}
+
+.delete-btn:hover{
+  transform:scale(1.08);
+}
+.progress-wrap{
+  width:100%;
+  height:14px;
+
+  background:
+  rgba(255,255,255,.08);
+
+  border-radius:999px;
+
+  overflow:hidden;
+
+  margin:
+  12px 0 8px;
+}
+
+#progressBar{
+  width:0%;
+
+  height:100%;
+
+  transition:.4s ease;
+
+  border-radius:999px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #60a5fa,
+    #34d399
+  );
+}
+
+#progressText{
+  text-align:right;
+
+  color:#cbd5e1;
+
+  font-size:.9rem;
+
+  margin-bottom:12px;
+}
+#streak{
+  text-align:center;
+
+  margin-bottom:20px;
+
+  font-weight:bold;
+
+  color:#fbbf24;
+}

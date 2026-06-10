@@ -1,0 +1,56 @@
+<div class="app">
+
+  <h1>🧩 DAY JIGSAW</h1>
+  <div id="streak">
+🔥 0 DAY STREAK
+</div>
+
+  <!-- 画像アップ -->
+  <div class="card">
+    <h2>今日の画像</h2>
+    <input type="file" id="imageInput" accept="image/*">
+  </div>
+
+  <!-- タスク追加 -->
+  <div class="card">
+    <h2>今日のタスク</h2>
+
+    <div class="task-input">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="タスクを入力"
+      />
+      <button id="addBtn">
+        追加
+      </button>
+    </div>
+  </div>
+
+  <!-- パズル盤面 -->
+  <div class="card">
+    <h2>DAY JIGSAW</h2>
+<div class="progress-wrap">
+  <div id="progressBar">
+  </div>
+</div>
+
+<div id="progressText">
+  0%
+</div>
+    <div id="puzzleBoard">
+      <div class="empty">
+        画像とタスクを追加すると
+        パズルが始まります
+      </div>
+    </div>
+  </div>
+
+  <!-- タスクリスト -->
+  <div class="card">
+    <h2>タスク</h2>
+
+    <div id="taskList"></div>
+  </div>
+
+</div>
